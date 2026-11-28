@@ -6,12 +6,7 @@
     "GIT_COMMITTER_EMAIL": "arcade@localhost"
   },
   "permissions": {
-    "defaultMode": "acceptEdits",
     "blockReadsOutsideWorkingDirectories": true,
-    "allow": [
-      "WebFetch",
-      "WebSearch"
-    ],
     "deny": [
       "Bash(sudo *)",
       "Bash(su *)",
