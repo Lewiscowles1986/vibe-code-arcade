@@ -4,5 +4,7 @@
 !/games/
 !/arcade/
 !/.gitignore
+!/.agents
+__pycache__/
 .DS_Store
 Thumbs.db
