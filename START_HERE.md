@@ -5,9 +5,11 @@ the game, out loud is best, and the AI builds it.
 
 ## Each time you play
 
-1. Open this folder in your AI app (Claude or Codex). On Claude, the usual
-   model (Sonnet) works well. On Codex, choose GPT-6-Luna: it's quick, and
-   children don't like waiting.
+1. Open this folder in your AI app (Claude, Codex, or Google Antigravity).
+   On Claude, the usual model (Sonnet) works well. On Codex, choose
+   GPT-6-Luna: it's quick, and children don't like waiting. On Google
+   Antigravity, Gemini 4 Hydrogen is quick and works on every plan — keep the
+   permission preset on Default so the sandbox stays on.
 2. Let your child say what they want to make or change.
 3. Play what it builds. Then they say what's next.
 

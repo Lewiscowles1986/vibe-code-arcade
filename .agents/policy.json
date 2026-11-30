@@ -1,0 +1,35 @@
+{
+  "env": {
+    "GIT_AUTHOR_NAME": "Vibe Code Arcade",
+    "GIT_AUTHOR_EMAIL": "arcade@localhost",
+    "GIT_COMMITTER_NAME": "Vibe Code Arcade",
+    "GIT_COMMITTER_EMAIL": "arcade@localhost"
+  },
+  "permissions": {
+    "blockReadsOutsideWorkingDirectories": true,
+    "deny": {
+      "commands": [
+        "sudo",
+        "su",
+        "rm -rf /",
+        "rm -rf ~",
+        "git push",
+        "git reset --hard",
+        "git clean",
+        "git rebase"
+      ],
+      "readPaths": [
+        "~/.ssh",
+        "~/.aws",
+        "~/.config"
+      ]
+    }
+  },
+  "sandbox": {
+    "enabled": true,
+    "allowUnsandboxedCommands": false,
+    "network": {
+      "allowedDomains": []
+    }
+  }
+}
