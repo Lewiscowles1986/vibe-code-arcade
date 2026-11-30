@@ -1,0 +1,40 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/settings.json",
+  "agentMode": "",
+  "enableTerminalSandbox": true,
+  "toolPermission": "proceed-in-sandbox",
+  "allowNonWorkspaceAccess": false,
+  "permissions": {
+    "deny": [
+      "command(sudo)",
+      "command(su)",
+      "command(doas)",
+      "command(rm -rf)",
+      "command(git push)",
+      "command(git reset --hard)",
+      "command(git clean)",
+      "command(git rebase)",
+      "command(git config)",
+      "command(git -c)",
+      "command(ssh)",
+      "command(scp)",
+      "command(nc)",
+      "write_file(AGENTS.md)",
+      "write_file(CLAUDE.md)",
+      "write_file(.agents/)",
+      "write_file(.claude/)",
+      "write_file(.codex/)"
+    ],
+    "ask": [
+      "command(regex:curl .*)",
+      "command(regex:wget .*)",
+      "command(npm install)",
+      "command(npx)",
+      "command(pip install)",
+      "command(pip3 install)",
+      "command(brew)",
+      "read_url(*)",
+      "execute_url(*)"
+    ]
+  }
+}

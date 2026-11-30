@@ -21,6 +21,16 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "matcher": "read_url_content|read_url|search_web|browser_.*|invoke_subagent|run_workflow",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./hooks/guardrail.sh",
+            "timeout": 10
+          }
+        ]
       }
     ]
   }

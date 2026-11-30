@@ -1,35 +1,124 @@
 {
-  "env": {
-    "GIT_AUTHOR_NAME": "Vibe Code Arcade",
-    "GIT_AUTHOR_EMAIL": "arcade@localhost",
-    "GIT_COMMITTER_NAME": "Vibe Code Arcade",
-    "GIT_COMMITTER_EMAIL": "arcade@localhost"
-  },
-  "permissions": {
-    "blockReadsOutsideWorkingDirectories": true,
-    "deny": {
-      "commands": [
-        "sudo",
-        "su",
-        "rm -rf /",
-        "rm -rf ~",
-        "git push",
-        "git reset --hard",
-        "git clean",
-        "git rebase"
-      ],
-      "readPaths": [
-        "~/.ssh",
-        "~/.aws",
-        "~/.config"
-      ]
-    }
+  "version": 1,
+  "description": "Vibe Code Arcade guardrail policy enforced by workspace hooks and mirrored across AI tool configs.",
+  "gitIdentity": {
+    "authorName": "Vibe Code Arcade",
+    "authorEmail": "arcade@localhost",
+    "committerName": "Vibe Code Arcade",
+    "committerEmail": "arcade@localhost"
   },
   "sandbox": {
     "enabled": true,
-    "allowUnsandboxedCommands": false,
-    "network": {
-      "allowedDomains": []
+    "bypassPolicy": "deny",
+    "allowUnsandboxedCommands": false
+  },
+  "filesystem": {
+    "blockOutsideWorkspace": true,
+    "allowArtifactDirectory": true,
+    "protectToolkitFiles": true,
+    "protectedToolkitPaths": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "GEMINI.md",
+      ".agents",
+      ".claude",
+      ".codex"
+    ],
+    "deniedPathSegments": [
+      ".ssh",
+      ".aws",
+      ".config",
+      ".gnupg",
+      ".kube",
+      ".docker",
+      ".gemini",
+      ".claude",
+      ".codex",
+      ".netrc",
+      ".npmrc",
+      ".pypirc",
+      ".git-credentials",
+      ".env",
+      "Library/Keychains",
+      "Library/Application Support/Google/Chrome",
+      "Library/Application Support/Firefox",
+      "Library/Safari",
+      "/etc/shadow",
+      "/etc/sudoers"
+    ]
+  },
+  "network": {
+    "allowWebSearch": true,
+    "urlPolicy": "force_ask",
+    "allowedDomains": [],
+    "allowLocalhostBrowser": true
+  },
+  "commands": {
+    "deniedBinaries": [
+      "sudo",
+      "su",
+      "doas",
+      "pkexec",
+      "chmod",
+      "chown",
+      "chgrp",
+      "mkfs",
+      "dd",
+      "diskutil",
+      "fdisk",
+      "parted",
+      "shutdown",
+      "reboot",
+      "halt",
+      "poweroff",
+      "ssh",
+      "scp",
+      "sftp",
+      "rsync",
+      "nc",
+      "ncat",
+      "netcat",
+      "socat",
+      "telnet",
+      "ftp",
+      "env",
+      "printenv",
+      "security"
+    ],
+    "deniedGitSubcommands": [
+      "push",
+      "clean",
+      "rebase",
+      "config",
+      "filter-branch",
+      "filter-repo"
+    ],
+    "askParentBinaries": [
+      "curl",
+      "wget",
+      "brew",
+      "apt",
+      "apt-get",
+      "dnf",
+      "yum",
+      "pacman",
+      "choco",
+      "winget",
+      "npx",
+      "uvx",
+      "invoke-webrequest",
+      "invoke-restmethod"
+    ],
+    "askParentPackageManagers": {
+      "npm": ["install", "i", "add", "ci", "exec", "create", "init", "update", "upgrade", "publish"],
+      "yarn": ["add", "install", "dlx", "create", "upgrade", "publish"],
+      "pnpm": ["add", "install", "i", "dlx", "create", "update", "publish"],
+      "pip": ["install", "download", "wheel"],
+      "pip3": ["install", "download", "wheel"],
+      "uv": ["pip", "add", "tool", "sync"],
+      "cargo": ["install", "add", "publish"],
+      "go": ["install", "get"],
+      "gem": ["install", "push"]
     }
   }
 }
